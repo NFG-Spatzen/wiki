@@ -1,2 +1,2 @@
 # wiki
-Übersicht für Begriffe und Erklärung aller Art. 
+Übersicht für Begriffe und Erklärung aller Art.  
