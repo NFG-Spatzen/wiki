@@ -3,7 +3,7 @@
   <div class="wrapper">
     {%- assign default_paths = site.pages | map: "path" -%}
     {%- assign page_paths = site.header_pages | default: default_paths -%}
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">
+    <a class="site-title" rel="author" href="{{ "/" | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>
       <img src="{{ '/assets/images/spatzen-logo.svg' | relative_url }}" alt="{{ site.title | escape }}" width="100" height="48">
     </a>
 
@@ -22,7 +22,7 @@
           {%- for path in page_paths -%}
             {%- assign nav_page = site.pages | where: "path", path | first -%}
             {%- if nav_page.title -%}
-            <a class="page-link" href="{{ nav_page.url | relative_url }}">{{ nav_page.title | escape }}</a>
+            <a class="page-link" href="{{ nav_page.url | relative_url }}"{% if nav_page.url == page.url %} aria-current="page"{% endif %}>{{ nav_page.title | escape }}</a>
             {%- endif -%}
           {%- endfor -%}
         </div>

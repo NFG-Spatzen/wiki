@@ -1,0 +1,44 @@
+---
+---
+
+@import "minima";
+
+.site-nav {
+  @media screen and (min-width: ($on-palm + 1px)) {
+    .trigger {
+      display: flex;
+      min-height: $spacing-unit * 1.865;
+    }
+
+    .page-link {
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+    }
+  }
+
+  .page-link:not(:last-child) {
+    margin-right: 0;
+  }
+
+  @include media-query($on-palm) {
+    .page-link {
+      margin-left: 0;
+    }
+  }
+
+  .page-link:hover,
+  .page-link:focus-visible {
+    box-shadow: inset 0 -3px #f4ad80;
+    text-decoration: none;
+  }
+
+  .page-link[aria-current="page"] {
+    box-shadow: inset 0 -3px #ec660f;
+  }
+
+  .page-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+}
